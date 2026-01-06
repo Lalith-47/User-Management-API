@@ -1,5 +1,6 @@
 import express from "express";
 import user from "../models/user.mjs";
+import validateUser from "../utils/validateUser.mjs";
 const router = express.Router();
 router.post("/", async (req, res) => {
   try {
@@ -12,7 +13,7 @@ router.post("/", async (req, res) => {
   }
 });
 
-router.put("/:id", async (req, res) => {
+router.put("/:id", validateUser, async (req, res) => {
   try {
     const updatedUser = await user.findByIdAndUpdate(req.params.id, req.body, {
       new: true,
@@ -55,6 +56,15 @@ router.delete("/:id", async (req, res) => {
     res.status(204).end();
   } catch (err) {
     res.status(400).json({ err: err.message });
+  }
+});
+
+router.post("/bulk", async (req, res) => {
+  try {
+    const users = await user.insertMany(req.body);
+    res.status(201).json(users);
+  } catch (err) {
+    res.status(400).json({ error: err.message });
   }
 });
 
