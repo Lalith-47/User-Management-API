@@ -29,21 +29,19 @@ const schema = new mongoose.Schema(
   }
 );
 
-schema.pre("save", async function (next) {
+schema.pre("save", async function () {
   if (!this.isModified("password")) {
-    return next();
+    return;
   }
 
   this.password = await bcrypt.hash(this.password, 10);
-  next();
 });
 
-schema.pre("findOneAndUpdate", async function (next) {
+schema.pre("findOneAndUpdate", async function () {
   const update = this.getUpdate();
   if (update.password) {
     update.password = await bcrypt.hash(update.password, 10);
   }
-  next();
 });
 
 schema.pre("insertMany", async function (next) {
