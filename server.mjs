@@ -1,4 +1,3 @@
-import "dotenv/config";
 import express from "express";
 import chalk from "chalk";
 import { connectDB } from "./db.mjs";
@@ -9,7 +8,7 @@ app.use(express.json());
 await connectDB();
 app.use("/signin", signin);
 app.use("/users", userRouter);
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT;
 
 app.listen(PORT, () => {
   console.log(
